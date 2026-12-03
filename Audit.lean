@@ -10,6 +10,7 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 import BrickI4
 import Brick0a2
 import BrickII
+import BrickIII
 
 -- Brick 0b: the H^s packaging layer
 #print axioms NSFoundations.sobolevLinearEquiv
@@ -96,3 +97,98 @@ import BrickII
 #print axioms NSFoundations.heatSymbol_mul
 #print axioms NSFoundations.heatCLM_add
 #print axioms NSFoundations.heatCLM_zero
+
+-- Brick (iii), phase 1: H^s product estimate and Leray projector
+#print axioms NSFoundations.aestronglyMeasurable_lerayPointwiseFun
+#print axioms NSFoundations.aestronglyMeasurable_weighted_convolution
+#print axioms NSFoundations.continuous_lerayVec
+#print axioms NSFoundations.convolution_congr_left
+#print axioms NSFoundations.convolution_congr_right
+#print axioms NSFoundations.convolution_smul_left
+#print axioms NSFoundations.convolution_smul_right
+#print axioms NSFoundations.convolution_sub_left_form
+#print axioms NSFoundations.eLpNorm_coe_Lp
+#print axioms NSFoundations.eLpNorm_const_mul_two
+#print axioms NSFoundations.eLpNorm_enorm_sub
+#print axioms NSFoundations.enorm_convolution_le
+#print axioms NSFoundations.enorm_ofReal_of_nonneg
+#print axioms NSFoundations.lerayApply
+#print axioms NSFoundations.lerayApply_add
+#print axioms NSFoundations.lerayApply_idem
+#print axioms NSFoundations.lerayApply_of_div_zero
+#print axioms NSFoundations.lerayApply_parallel
+#print axioms NSFoundations.lerayApply_smul
+#print axioms NSFoundations.lerayBasis
+#print axioms NSFoundations.lerayCoord
+#print axioms NSFoundations.lerayDiv
+#print axioms NSFoundations.lerayDiv_apply
+#print axioms NSFoundations.lerayDiv_self
+#print axioms NSFoundations.lerayDiv_zero_left
+#print axioms NSFoundations.lerayFourierData
+#print axioms NSFoundations.lerayFourierData_lerayProj
+#print axioms NSFoundations.lerayLM
+#print axioms NSFoundations.lerayLpCLM
+#print axioms NSFoundations.lerayLpCLM_apply
+#print axioms NSFoundations.lerayLpLM
+#print axioms NSFoundations.lerayLpLM_apply
+#print axioms NSFoundations.lerayLpLM_idem
+#print axioms NSFoundations.lerayPointwiseCLM
+#print axioms NSFoundations.lerayPointwiseFun
+#print axioms NSFoundations.lerayPointwiseLM
+#print axioms NSFoundations.lerayPointwiseMap
+#print axioms NSFoundations.lerayPointwiseMap_add
+#print axioms NSFoundations.lerayPointwiseMap_coeFn
+#print axioms NSFoundations.lerayPointwiseMap_divFree
+#print axioms NSFoundations.lerayPointwiseMap_eq_zero_of_parallel
+#print axioms NSFoundations.lerayPointwiseMap_idem
+#print axioms NSFoundations.lerayPointwiseMap_of_divFree
+#print axioms NSFoundations.lerayPointwiseMap_smul
+#print axioms NSFoundations.lerayProj
+#print axioms NSFoundations.lerayProj_divFree
+#print axioms NSFoundations.lerayProj_eq_zero_of_parallel
+#print axioms NSFoundations.lerayProj_idem
+#print axioms NSFoundations.lerayProj_of_divFree
+#print axioms NSFoundations.lerayVec
+#print axioms NSFoundations.lerayVec_apply
+#print axioms NSFoundations.lerayVec_inner_self
+#print axioms NSFoundations.lerayVec_zero
+#print axioms NSFoundations.lintegral_sub_left_eq_self
+#print axioms NSFoundations.memLp_lerayPointwiseFun
+#print axioms NSFoundations.norm_lerayApply_le
+#print axioms NSFoundations.norm_lerayLpCLM_le
+#print axioms NSFoundations.norm_lerayLpLM_le
+#print axioms NSFoundations.norm_lerayPointwiseMap_le
+#print axioms NSFoundations.norm_lerayProj_le
+#print axioms NSFoundations.norm_sobolevL1Rep_le
+#print axioms NSFoundations.norm_sobolevMul_le
+#print axioms NSFoundations.peetre_le
+#print axioms NSFoundations.sobolevL1Rep
+#print axioms NSFoundations.sobolevL1Rep_add
+#print axioms NSFoundations.sobolevL1Rep_coeFn
+#print axioms NSFoundations.sobolevL1Rep_fourier
+#print axioms NSFoundations.sobolevL1Rep_injective
+#print axioms NSFoundations.sobolevL1Rep_smul
+#print axioms NSFoundations.sobolevL1Rep_sobolevMul
+#print axioms NSFoundations.sobolevMajorant₁
+#print axioms NSFoundations.sobolevMajorant₂
+#print axioms NSFoundations.sobolevMul
+#print axioms NSFoundations.sobolevMulApply
+#print axioms NSFoundations.sobolevMulApply_apply
+#print axioms NSFoundations.sobolevMulBilinear
+#print axioms NSFoundations.sobolevMulBilinear_apply
+#print axioms NSFoundations.sobolevMulCLM
+#print axioms NSFoundations.sobolevMulCLM_apply
+#print axioms NSFoundations.sobolevMulConst
+#print axioms NSFoundations.sobolevMulData
+#print axioms NSFoundations.sobolevMulData_coeFn
+#print axioms NSFoundations.sobolevMulData_eLpNorm_le
+#print axioms NSFoundations.sobolevMulOuterLinear
+#print axioms NSFoundations.sobolevMul_add_left
+#print axioms NSFoundations.sobolevMul_add_right
+#print axioms NSFoundations.sobolevMul_smul_left
+#print axioms NSFoundations.sobolevMul_smul_right
+#print axioms NSFoundations.sobolevRep_lerayProj
+#print axioms NSFoundations.sobolevRep_sobolevMul
+#print axioms NSFoundations.sobolevWeight_mul_inv
+#print axioms NSFoundations.sobolevWeightedDensity
+#print axioms NSFoundations.weight_sobolevL1Rep
