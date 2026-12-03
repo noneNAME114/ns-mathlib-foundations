@@ -15,4 +15,4 @@ rev = "0df444a360eaa60ab8c11dca51a86af692955474"
 # and are gathered into one library by the globs below.
 [[lean_lib]]
 name = "Bricks"
-globs = ["Brick0b", "BrickI", "BrickI2", "BrickI3", "BrickI4", "Brick0a1", "Brick0a2", "BrickII", "BrickIII"]
+globs = ["Brick0b", "BrickI", "BrickI2", "BrickI3", "BrickI4", "Brick0a1", "Brick0a2", "BrickII", "BrickII2", "BrickIII"]

@@ -10,6 +10,7 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 import BrickI4
 import Brick0a2
 import BrickII
+import BrickII2
 import BrickIII
 
 -- Brick 0b: the H^s packaging layer
@@ -192,3 +193,19 @@ import BrickIII
 #print axioms NSFoundations.sobolevWeight_mul_inv
 #print axioms NSFoundations.sobolevWeightedDensity
 #print axioms NSFoundations.weight_sobolevL1Rep
+#print axioms NSFoundations.heatSymbol_memLp
+#print axioms NSFoundations.heatSymbolLp
+#print axioms NSFoundations.heatSymbolLp_coeFn
+#print axioms NSFoundations.heatSymbolLp_eq
+#print axioms NSFoundations.ennreal_zero_rpow
+#print axioms NSFoundations.heatSymbolLp_smul_sub_ae
+#print axioms NSFoundations.sobolevRep_heatCLM
+#print axioms NSFoundations.heatCLM_sub_norm
+#print axioms NSFoundations.heatSymbol_enorm_rpow_le
+#print axioms NSFoundations.lintegral_heatSymbol_bound_ne_top
+#print axioms NSFoundations.tendsto_heatSymbol_enorm_rpow
+#print axioms NSFoundations.tendsto_eLpNorm_heat_sub
+#print axioms NSFoundations.tendsto_norm_heatCLM_sub
+#print axioms NSFoundations.tendsto_heatCLM_zero
+#print axioms NSFoundations.heatCLM_time_eq
+#print axioms NSFoundations.continuous_heatCLM
