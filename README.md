@@ -20,7 +20,7 @@ is an independent, kernel-verified piece of library infrastructure.
 | 0b — `H^s` packaging (`Brick0b.lean`) | `SobolevSpace s`: `H^s` as a normed, complete space in its own right, linearly isometric to `L²` via the Bessel-potential representative (`sobolevLinearIsometryEquiv`, `sobolevCompleteSpace`) | **done** |
 | (i) phase 1 (`BrickI.lean`) | Assembly step: `𝓕f ∈ L¹ ⇒ f` has a bounded continuous representative; headline result `sobolev_exists_boundedContinuous_rep` (the `k = 0` Sobolev embedding) | **done** |
 | (i) phase 2 (`BrickI2.lean`) | Quantitative bound `‖g‖ ≤ C(s)·‖x‖` (`sobolev_boundedContinuous_rep_with_bound`, with `MemSobolev.fourier_memL1_with_bound`); Fourier-side norm identity `norm_sobolevSpace_eq_fourier`; the `k = 1` step: line derivative `SobolevSpace s → SobolevSpace (s − 1)` with operator bound `norm_sobolevLineDeriv_le` | **done** |
-| (i) packaging | Full `C^k_b` statement for general `k` | in progress |
+| (i) phase 3 (`BrickI3.lean`, `BrickI4.lean`) | Full `C^k_b` packaging for general `k`: headline theorem `sobolev_embedding_Ck` — for `s > k + (dim E)/2` every `x : SobolevSpace s` has a bounded continuous representative whose iterated derivatives up to order `k` are bounded by explicit constants `(2π)^j · C(s − j) · ‖x‖` | **done** |
 | 0a | Convolution Young inequality (absent from Mathlib; needed by (iii)) | planned |
 | (ii) | Heat flow as a Fourier multiplier, smoothing estimates | planned |
 | (iii) | `H^s` product estimate; Leray projector via Plancherel + density extension (an `L²` route that avoids Mihlin theory) | planned |

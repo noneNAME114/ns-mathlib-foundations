@@ -7,7 +7,7 @@ dependency list: every result in this repository must depend only on the
 standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 -/
 
-import BrickI2
+import BrickI4
 
 -- Brick 0b: the H^s packaging layer
 #print axioms NSFoundations.sobolevLinearEquiv
@@ -24,3 +24,20 @@ import BrickI2
 #print axioms NSFoundations.sobolev_boundedContinuous_rep_with_bound
 #print axioms NSFoundations.norm_sobolevSpace_eq_fourier
 #print axioms NSFoundations.norm_sobolevLineDeriv_le
+
+-- Brick (i), phase 3: Fourier-side derivative machine and the C^k_b cap
+#print axioms NSFoundations.negInnerCLM
+#print axioms NSFoundations.fourierIntegral_negInnerCLM_eq
+#print axioms NSFoundations.norm_fourierDerivFn_le
+#print axioms NSFoundations.memLp_fourierDerivFn
+#print axioms NSFoundations.norm_fourierDerivLp_le
+#print axioms NSFoundations.integrable_norm_fourierDerivLp
+#print axioms NSFoundations.fourierSMulRight_negInnerCLM_apply
+#print axioms NSFoundations.integrable_fourierSMulRight
+#print axioms NSFoundations.hasFDerivAt_fourierTransformInv
+#print axioms NSFoundations.fourierInvDerivCLM_apply
+#print axioms NSFoundations.fourierDerivLp_fourierDerivLp
+#print axioms NSFoundations.fourierInv_contDiff_iteratedFDeriv
+#print axioms NSFoundations.norm_moment_le_majorant
+#print axioms NSFoundations.MemSobolev.fourier_memL1_with_moments
+#print axioms NSFoundations.sobolev_embedding_Ck
