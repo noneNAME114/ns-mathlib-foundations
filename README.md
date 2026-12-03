@@ -21,7 +21,7 @@ is an independent, kernel-verified piece of library infrastructure.
 | (i) phase 1 (`BrickI.lean`) | Assembly step: `𝓕f ∈ L¹ ⇒ f` has a bounded continuous representative; headline result `sobolev_exists_boundedContinuous_rep` (the `k = 0` Sobolev embedding) | **done** |
 | (i) phase 2 (`BrickI2.lean`) | Quantitative bound `‖g‖ ≤ C(s)·‖x‖` (`sobolev_boundedContinuous_rep_with_bound`, with `MemSobolev.fourier_memL1_with_bound`); Fourier-side norm identity `norm_sobolevSpace_eq_fourier`; the `k = 1` step: line derivative `SobolevSpace s → SobolevSpace (s − 1)` with operator bound `norm_sobolevLineDeriv_le` | **done** |
 | (i) phase 3 (`BrickI3.lean`, `BrickI4.lean`) | Full `C^k_b` packaging for general `k`: headline theorem `sobolev_embedding_Ck` — for `s > k + (dim E)/2` every `x : SobolevSpace s` has a bounded continuous representative whose iterated derivatives up to order `k` are bounded by explicit constants `(2π)^j · C(s − j) · ‖x‖` | **done** |
-| 0a | Convolution Young inequality (absent from Mathlib; needed by (iii)) | planned |
+| 0a — Minkowski + Young (`Brick0a1.lean`, `Brick0a2.lean`) | The Minkowski integral inequality at `p = 1` (Tonelli) and `p = 2` (Cauchy–Schwarz), with its Bochner-valued corollary; convolution Young at the endpoint pairs the later bricks consume: `memLp_convolution_young_one_two_two` (`‖f ⋆ g‖₂ ≤ ‖f‖₁‖g‖₂`) and `memLp_convolution_young_one_one_one`. Neither result exists in Mathlib. The general-exponent Young inequality (which needs a three-function Hölder argument or real interpolation, also absent) remains open here | **done** (endpoint cases) |
 | (ii) | Heat flow as a Fourier multiplier, smoothing estimates | planned |
 | (iii) | `H^s` product estimate; Leray projector via Plancherel + density extension (an `L²` route that avoids Mihlin theory) | planned |
 
@@ -74,6 +74,6 @@ timings and the audit output are written to the job summary.
 
 ## Layout
 
-- `Brick0b.lean`, `BrickI.lean`, `BrickI2.lean` — the bricks (namespace `NSFoundations`)
+- `Brick0b.lean`, `BrickI.lean`, `BrickI2.lean`, `BrickI3.lean`, `BrickI4.lean`, `Brick0a1.lean`, `Brick0a2.lean` — the bricks (namespace `NSFoundations`)
 - `Audit.lean` — `#print axioms` audit list; not part of the library build
 - `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` — the pinned build
