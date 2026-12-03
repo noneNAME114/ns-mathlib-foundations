@@ -22,7 +22,7 @@ is an independent, kernel-verified piece of library infrastructure.
 | (i) phase 2 (`BrickI2.lean`) | Quantitative bound `‖g‖ ≤ C(s)·‖x‖` (`sobolev_boundedContinuous_rep_with_bound`, with `MemSobolev.fourier_memL1_with_bound`); Fourier-side norm identity `norm_sobolevSpace_eq_fourier`; the `k = 1` step: line derivative `SobolevSpace s → SobolevSpace (s − 1)` with operator bound `norm_sobolevLineDeriv_le` | **done** |
 | (i) phase 3 (`BrickI3.lean`, `BrickI4.lean`) | Full `C^k_b` packaging for general `k`: headline theorem `sobolev_embedding_Ck` — for `s > k + (dim E)/2` every `x : SobolevSpace s` has a bounded continuous representative whose iterated derivatives up to order `k` are bounded by explicit constants `(2π)^j · C(s − j) · ‖x‖` | **done** |
 | 0a — Minkowski + Young (`Brick0a1.lean`, `Brick0a2.lean`) | The Minkowski integral inequality at `p = 1` (Tonelli) and `p = 2` (Cauchy–Schwarz), with its Bochner-valued corollary; convolution Young at the endpoint pairs the later bricks consume: `memLp_convolution_young_one_two_two` (`‖f ⋆ g‖₂ ≤ ‖f‖₁‖g‖₂`) and `memLp_convolution_young_one_one_one`. Neither result exists in Mathlib. The general-exponent Young inequality (which needs a three-function Hölder argument or real interpolation, also absent) remains open here | **done** (endpoint cases) |
-| (ii) | Heat flow as a Fourier multiplier, smoothing estimates | planned |
+| (ii) phase 1 (`BrickII.lean`) | Heat flow as a Fourier multiplier (symbol `exp(−(2π)²t‖ξ‖²)`, matching Mathlib's `Δ` symbol): the contraction family `heatCLM (t ≥ 0)` with `‖e^{tΔ}x‖_{H^s} ≤ ‖x‖_{H^s}` (`norm_heatLinearMap_le`); the smoothing bound `‖e^{tΔ}x‖_{H^{s+σ}} ≤ heatSmoothConst σ · (1 + t^{−σ/2}) · ‖x‖_{H^s}` for `t > 0` with an explicit constant. Note the `1 +` factor is necessary: the naive pure form `≤ C·t^{−σ/2}` for all `t > 0` is **false** — at `ξ = 0` the symbol equals `1` while `t^{−σ/2} → 0` as `t → ∞` — and a counterexample is proved in the statement file; the pure form does hold on `0 < t ≤ 1` (`norm_heatSobolevLinearMap_le_of_le_one`). The semigroup law `heatCLM_add` (`e^{(t₁+t₂)Δ} = e^{t₁Δ} ∘ e^{t₂Δ}`) and `heatCLM_zero` are proved. Strong continuity at `t → 0` remains pending (statement and proof route assessed, not yet proved) | **done** (phase 1) |
 | (iii) | `H^s` product estimate; Leray projector via Plancherel + density extension (an `L²` route that avoids Mihlin theory) | planned |
 
 Every completed result is verified by the Lean kernel and audited: CI runs
@@ -74,6 +74,6 @@ timings and the audit output are written to the job summary.
 
 ## Layout
 
-- `Brick0b.lean`, `BrickI.lean`, `BrickI2.lean`, `BrickI3.lean`, `BrickI4.lean`, `Brick0a1.lean`, `Brick0a2.lean` — the bricks (namespace `NSFoundations`)
+- `Brick0b.lean`, `BrickI.lean`, `BrickI2.lean`, `BrickI3.lean`, `BrickI4.lean`, `Brick0a1.lean`, `Brick0a2.lean`, `BrickII.lean` — the bricks (namespace `NSFoundations`)
 - `Audit.lean` — `#print axioms` audit list; not part of the library build
 - `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` — the pinned build

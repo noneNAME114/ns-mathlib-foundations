@@ -9,6 +9,7 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 import BrickI4
 import Brick0a2
+import BrickII
 
 -- Brick 0b: the H^s packaging layer
 #print axioms NSFoundations.sobolevLinearEquiv
@@ -59,3 +60,39 @@ import Brick0a2
 #print axioms NSFoundations.eLpNorm_mul_sub
 #print axioms NSFoundations.memLp_convolution_young_one_two_two
 #print axioms NSFoundations.memLp_convolution_young_one_one_one
+
+-- Brick (ii), phase 1: heat semigroup as a Fourier multiplier
+#print axioms NSFoundations.heatSymbol
+#print axioms NSFoundations.heatSmoothSymbol
+#print axioms NSFoundations.heatSmoothConst
+#print axioms NSFoundations.delta_eq_fourierMultiplierCLM
+#print axioms NSFoundations.rpow_mul_exp_neg_le
+#print axioms NSFoundations.rpow_mul_exp_neg_le_of_mul
+#print axioms NSFoundations.one_add_norm_sq_rpow_le
+#print axioms NSFoundations.heatSmoothConst_nonneg
+#print axioms NSFoundations.heatSmoothSymbol_norm_le
+#print axioms NSFoundations.heatSymbol_norm_le
+#print axioms NSFoundations.hasTemperateGrowth_exp_neg_mul_norm_sq
+#print axioms NSFoundations.heatSymbol_hasTemperateGrowth
+#print axioms NSFoundations.heatSmoothSymbol_hasTemperateGrowth
+#print axioms NSFoundations.besselPotential_heatSymbol
+#print axioms NSFoundations.heatSmoothSymbol_zero
+#print axioms NSFoundations.heat_rep_bound
+#print axioms NSFoundations.heat_rep_bound_zero
+#print axioms NSFoundations.heat_memSobolev
+#print axioms NSFoundations.heat_memSobolev_zero
+#print axioms NSFoundations.SobolevSpace.ext
+#print axioms NSFoundations.heatSobolevLinearMap
+#print axioms NSFoundations.heatSobolevLinearMap_apply_val
+#print axioms NSFoundations.norm_heatSobolevLinearMap_le
+#print axioms NSFoundations.heatSobolevCLM
+#print axioms NSFoundations.heatSobolevCLM_apply_val
+#print axioms NSFoundations.norm_heatSobolevLinearMap_le_of_le_one
+#print axioms NSFoundations.heatLinearMap
+#print axioms NSFoundations.heatLinearMap_apply_val
+#print axioms NSFoundations.norm_heatLinearMap_le
+#print axioms NSFoundations.heatCLM
+#print axioms NSFoundations.heatCLM_apply_val
+#print axioms NSFoundations.heatSymbol_mul
+#print axioms NSFoundations.heatCLM_add
+#print axioms NSFoundations.heatCLM_zero
