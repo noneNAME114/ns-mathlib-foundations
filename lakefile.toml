@@ -1,0 +1,18 @@
+name = "ns-mathlib-foundations"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Bricks"]
+
+# Mathlib is pinned to an exact commit (the commit tagged v4.33.1 upstream).
+# The lock in lake-manifest.json records the same hash; do not float this.
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+# The brick files are top-level modules and import each other by those names
+# (e.g. BrickI2 does `import Brick0b`), so they live at the repository root
+# and are gathered into one library by the globs below.
+[[lean_lib]]
+name = "Bricks"
+globs = ["Brick0b", "BrickI", "BrickI2"]

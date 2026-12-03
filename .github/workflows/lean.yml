@@ -1,0 +1,93 @@
+name: Lean
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      # The standard runner's disk is tight (~14 GB free) and the Mathlib
+      # build artefacts are several GB, so drop the big preinstalled
+      # toolchains we do not need before doing anything else.
+      - name: Free disk space
+        run: |
+          start=$(date +%s)
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift
+          sudo docker image prune --all --force >/dev/null 2>&1 || true
+          echo "TIMING_free_disk=$(( $(date +%s) - start ))" >> "$GITHUB_ENV"
+          df -h /
+
+      - name: Install elan
+        run: |
+          start=$(date +%s)
+          curl https://release.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lake --version
+          echo "TIMING_elan=$(( $(date +%s) - start ))" >> "$GITHUB_ENV"
+
+      # Cache our own build artefacts and Mathlib's compiled artefacts so
+      # later runs only rebuild what changed. `lake exe cache get` below is
+      # still the source of truth for Mathlib oleans on a cold cache.
+      - name: Restore .lake cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .lake/build
+            .lake/packages/mathlib/.lake/build
+          key: lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+          restore-keys: |
+            lake-${{ runner.os }}-
+
+      - name: Fetch Mathlib cache
+        run: |
+          start=$(date +%s)
+          lake exe cache get
+          echo "TIMING_cache_get=$(( $(date +%s) - start ))" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: |
+          start=$(date +%s)
+          lake build
+          echo "TIMING_build=$(( $(date +%s) - start ))" >> "$GITHUB_ENV"
+
+      # Every headline result must depend only on the standard axioms
+      # (propext, Classical.choice, Quot.sound). If `sorryAx` appears in
+      # the audit output, something in the tree is proved by `sorry` and
+      # the job fails.
+      - name: Axiom audit
+        run: |
+          start=$(date +%s)
+          lake env lean Audit.lean 2>&1 | tee audit.log
+          if grep -q sorryAx audit.log; then
+            echo "::error::sorryAx found in axiom audit output"
+            exit 1
+          fi
+          echo "TIMING_audit=$(( $(date +%s) - start ))" >> "$GITHUB_ENV"
+
+      - name: Job summary
+        if: always()
+        run: |
+          {
+            echo "## Lean CI summary"
+            echo ""
+            echo "| Step | Seconds |"
+            echo "| --- | ---: |"
+            echo "| Free disk space | ${TIMING_free_disk:-n/a} |"
+            echo "| Install elan | ${TIMING_elan:-n/a} |"
+            echo "| Fetch Mathlib cache (\`lake exe cache get\`) | ${TIMING_cache_get:-n/a} |"
+            echo "| Build (\`lake build\`) | ${TIMING_build:-n/a} |"
+            echo "| Axiom audit | ${TIMING_audit:-n/a} |"
+            echo ""
+            echo "### Axiom audit output"
+            echo '```'
+            cat audit.log 2>/dev/null || echo "(no audit log produced)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
